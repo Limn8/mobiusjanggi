@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>뫼비우스 장기 · Möbius Janggi</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene"></canvas>
+
+      <!-- 상단 HUD -->
+      <div id="hud">
+        <div id="turn-indicator"><span class="dot" id="turn-dot"></span><span id="turn-text">초(楚) 차례</span></div>
+        <div id="last-move"></div>
+        <button id="reset-btn">처음부터</button>
+      </div>
+
+      <!-- 안내 -->
+      <div id="help">
+        드래그: 시점 회전 · 휠: 줌 · 말 클릭 → 표시된 점 클릭하여 이동 · 궁(楚/漢)을 잡으면 승리
+      </div>
+
+      <!-- 마/상 커스텀 세팅 -->
+      <div id="setup-overlay">
+        <div class="setup-box">
+          <div class="setup-title" id="setup-title">초(楚) — 상·마 배치 선택</div>
+          <div class="setup-sub">차·포·졸은 고정입니다. 좌 / 우 날개의 상(象)·마(馬) 배치를 고르세요.</div>
+          <div class="setup-choices">
+            <button data-arr="sangma_sangma">象馬 / 象馬<small>기본</small></button>
+            <button data-arr="masang_sangma">馬象 / 象馬</button>
+            <button data-arr="sangma_masang">象馬 / 馬象</button>
+            <button data-arr="masang_masang">馬象 / 馬象</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 게임 종료 -->
+      <div id="gameover-overlay" class="hidden">
+        <div class="gameover-box">
+          <div id="gameover-text"></div>
+          <button id="gameover-reset">다시 시작</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "mobius-chess",
+  "version": "0.1.0",
+  "description": "Mobius strip chess on a half-twisted 8x8 board, rendered in Three.js",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^5.4.0"
+  },
+  "dependencies": {
+    "three": "^0.160.0"
+  }
+}
