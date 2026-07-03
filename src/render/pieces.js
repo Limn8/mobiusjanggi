@@ -55,6 +55,14 @@ function charTexture(type, color) {
 const DISK_R = 0.34;
 const DISK_H = 0.12;
 
+// 정통 장기 알 크기 위계: 궁 > 차·포·마·상 > 사 > 졸
+const SIZE = {
+  general: 1.2,
+  chariot: 1.0, cannon: 1.0, horse: 1.0, elephant: 1.0,
+  guard: 0.82,
+  soldier: 0.66,
+};
+
 export function makePiece(type, color) {
   const g = new THREE.Group();
   const tex = charTexture(type, color);
@@ -77,6 +85,7 @@ export function makePiece(type, color) {
   g.add(bot);
 
   g.traverse((o) => { if (o.isMesh) o.castShadow = true; });
+  g.scale.setScalar(SIZE[type] ?? 1); // 타입별 크기 위계
   g.userData.highlightMat = sideMat;
   return g;
 }
